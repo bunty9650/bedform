@@ -1,0 +1,1192 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* CSS Variables for Premium Theme */
+:root {
+    --primary-color: #0b5c3a;
+    --primary-light: #167e53;
+    --primary-dark: #064028;
+    --secondary-color: #e02167;
+    --accent-gold: #c5a059;
+    --bg-gradient: linear-gradient(135deg, #f2f6f4 0%, #e5ede8 100%);
+    --card-bg: #ffffff;
+    --glass-shadow: 0 15px 35px rgba(11, 92, 58, 0.08), 0 5px 15px rgba(0, 0, 0, 0.04);
+    --soft-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+    --input-border: #ccd9d1;
+    --input-focus: #167e53;
+    --text-main: #24302a;
+    --text-muted: #5e6d65;
+    --border-radius-lg: 16px;
+    --border-radius-md: 8px;
+    --border-radius-sm: 4px;
+    --transition-speed: 0.25s;
+    
+    /* Extra component colors for theme toggling */
+    --bg-light: #f8faf9;
+    --bg-lighter: #f1f6f3;
+    --border-light: #ccd9d1;
+    --border-lighter: #e5ede8;
+    --checked-bg: #eaf5ee;
+    --select-highlight-bg: #f1faf5;
+    --card-header-bg: linear-gradient(135deg, #f4f8f5 0%, #e7f0eb 100%);
+    --bank-card-bg: #ffffff;
+    --bank-card-border: #e5ede8;
+}
+
+[data-theme="dark"] {
+    --primary-color: #1a8e5f;
+    --primary-light: #24b87c;
+    --primary-dark: #e6f7ef;
+    --secondary-color: #ff337a;
+    --accent-gold: #dcb36d;
+    --bg-gradient: linear-gradient(135deg, #0e1411 0%, #080d0a 100%);
+    --card-bg: #141f1a;
+    --glass-shadow: 0 15px 35px rgba(0, 0, 0, 0.4), 0 5px 15px rgba(0, 0, 0, 0.2);
+    --soft-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    --input-border: #2c3e34;
+    --input-focus: #24b87c;
+    --text-main: #e2ede8;
+    --text-muted: #8da496;
+    
+    /* Dark Mode extra component colors */
+    --bg-light: #1c2b23;
+    --bg-lighter: #23362c;
+    --border-light: #2c3e34;
+    --border-lighter: #1d2c24;
+    --checked-bg: #1e3b2c;
+    --select-highlight-bg: #183526;
+    --card-header-bg: linear-gradient(135deg, #1b2922 0%, #131d18 100%);
+    --bank-card-bg: #1c2b23;
+    --bank-card-border: #2c3e34;
+}
+
+/* Theme Toggle Button Styling */
+.form-bg {
+    position: relative;
+}
+
+.theme-toggle-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: var(--bg-light);
+    border: 1px solid var(--border-light);
+    color: var(--text-main);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all var(--transition-speed) ease;
+    z-index: 100;
+    box-shadow: var(--soft-shadow);
+    padding: 0;
+}
+
+.theme-toggle-btn:hover {
+    background-color: var(--bg-lighter);
+    border-color: var(--primary-light);
+    transform: scale(1.08);
+}
+
+.theme-toggle-btn svg {
+    stroke: var(--primary-color);
+    transition: transform var(--transition-speed) ease;
+    display: block;
+}
+
+.theme-toggle-btn:hover svg {
+    transform: rotate(20deg);
+}
+
+/* Toggle Sun/Moon icons depending on active theme */
+.theme-toggle-btn .moon-icon {
+    display: none;
+}
+.theme-toggle-btn .sun-icon {
+    display: block;
+}
+
+[data-theme="dark"] .theme-toggle-btn .sun-icon {
+    display: none;
+}
+[data-theme="dark"] .theme-toggle-btn .moon-icon {
+    display: block;
+    stroke: var(--accent-gold);
+}
+
+/* Global Reset & Base Styles */
+* {
+    font-family: 'Inter', sans-serif;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg-gradient);
+    color: var(--text-main);
+    min-height: 100vh;
+    padding: 0;
+    margin: 0;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    color: var(--primary-dark);
+}
+
+/* Page entrance animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.application_fnb_page_bg {
+    animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+    padding: 40px 0;
+}
+
+/* Modernized Card Container (overriding .form-bg) */
+.form-bg {
+    background: var(--card-bg) !important;
+    border: none !important;
+    border-top: 8px solid var(--primary-color) !important;
+    border-radius: var(--border-radius-lg) !important;
+    box-shadow: var(--glass-shadow) !important;
+    padding: 35px 40px !important;
+    color: var(--text-main) !important;
+    margin-top: 10px;
+}
+
+/* Reset native bootstrap row margins for cleaner grid inside card */
+.form-bg .row {
+    margin-left: -15px;
+    margin-right: -15px;
+}
+
+.header-banner-container {
+    background: var(--card-header-bg) !important;
+    padding: 20px 15px;
+    margin-bottom: 30px;
+    border-radius: var(--border-radius-md);
+    border-left: 6px solid var(--primary-color);
+    box-shadow: var(--soft-shadow);
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    transition: background-color var(--transition-speed) ease;
+}
+
+/* Form Section Title Style */
+h4.title_f {
+    margin-top: 25px;
+    margin-bottom: 20px;
+    border-bottom: 2px solid var(--border-lighter);
+    padding-bottom: 10px;
+}
+
+h4.title_f span {
+    border-bottom: 3px solid var(--secondary-color) !important;
+    padding-bottom: 8px;
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--primary-dark);
+}
+
+/* User Draft Buttons */
+.user-buttons {
+    text-align: right;
+    padding: 10px 15px;
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+}
+
+.user-buttons button {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+    border-radius: var(--border-radius-md);
+    padding: 8px 18px;
+    border: none;
+    transition: all var(--transition-speed) ease;
+    box-shadow: var(--soft-shadow);
+}
+
+.user-buttons button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+}
+
+.user-buttons button:active {
+    transform: translateY(0);
+}
+
+/* Custom form elements & inputs */
+.form-horizontal .control-label {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+    color: var(--primary-dark);
+    font-size: 14px !important;
+    padding-top: 8px !important;
+}
+
+.form-control {
+    height: 38px !important;
+    border-radius: var(--border-radius-md) !important;
+    border: 1.5px solid var(--input-border) !important;
+    background-color: var(--card-bg) !important;
+    color: var(--text-main) !important;
+    box-shadow: none !important;
+    padding: 6px 14px !important;
+    font-size: 14px !important;
+    transition: border-color var(--transition-speed) ease, box-shadow var(--transition-speed) ease !important;
+}
+
+.form-control:focus {
+    border-color: var(--input-focus) !important;
+    box-shadow: 0 0 0 3px rgba(22, 126, 83, 0.15) !important;
+    outline: 0 !important;
+}
+
+/* Radio & Checkbox Modernizations */
+input[type=checkbox], input[type=radio] {
+    accent-color: var(--primary-color);
+    cursor: pointer;
+}
+
+.radio-inline, .checkbox-inline {
+    font-weight: 500 !important;
+    color: var(--text-main) !important;
+    cursor: pointer;
+    padding-left: 24px !important;
+    margin-right: 15px !important;
+}
+
+/* File Upload Containers (Photo / Signature) */
+.profile_img, .signature_img {
+    background: var(--bg-light);
+    border: 2px dashed var(--border-light);
+    border-radius: var(--border-radius-lg);
+    padding: 20px;
+    text-align: center;
+    transition: all var(--transition-speed) ease;
+    margin-bottom: 25px;
+    position: relative;
+}
+
+.profile_img:hover, .signature_img:hover {
+    border-color: var(--primary-light);
+    background: var(--bg-lighter);
+}
+
+.circle {
+    border-radius: var(--border-radius-md) !important;
+    overflow: hidden;
+    width: 120px !important;
+    height: 150px !important;
+    border: 1px solid var(--border-light) !important;
+    margin: 0 auto 15px auto !important;
+    background: var(--card-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--soft-shadow);
+}
+
+.circle-signature {
+    width: 180px !important;
+    height: 60px !important;
+}
+
+.profile-pic, .signature-pic {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain;
+}
+
+.p-image, .p-image-signature {
+    position: static !important;
+    margin-top: 10px;
+}
+
+.p-image a.upload-button, .p-image-signature a.signature-upload-button {
+    background-color: var(--primary-color) !important;
+    color: #ffffff !important;
+    border-radius: var(--border-radius-md) !important;
+    padding: 6px 14px !important;
+    font-weight: 600 !important;
+    font-size: 12px !important;
+    border: none !important;
+    transition: all var(--transition-speed) ease !important;
+    box-shadow: var(--soft-shadow) !important;
+    display: inline-block;
+}
+
+.p-image a.upload-button:hover, .p-image-signature a.signature-upload-button:hover {
+    background-color: var(--primary-light) !important;
+    transform: translateY(-1px);
+}
+
+/* Address Box Grid Styling */
+.throw4 {
+    border-top: none !important;
+    border-bottom: none !important;
+    margin-top: 25px !important;
+    background: var(--bg-light);
+    border: 1px solid var(--border-lighter);
+    border-radius: var(--border-radius-lg);
+    padding: 20px 10px !important;
+    box-shadow: var(--soft-shadow);
+}
+
+.throw4ls {
+    border-right: 1px solid var(--border-lighter) !important;
+    padding-top: 10px !important;
+}
+
+.throw4rs {
+    padding-top: 10px !important;
+}
+
+/* Same as permanent checkbox custom placement */
+.use-permanet {
+    padding-left: 20px !important;
+    margin-top: -10px !important;
+    margin-bottom: 20px !important;
+    background: var(--bg-lighter);
+    padding: 8px 12px 8px 30px !important;
+    border-radius: var(--border-radius-md);
+    border: 1px solid var(--border-light);
+    display: inline-block;
+}
+
+/* Table Style Overrides */
+.table-responsive {
+    border-radius: var(--border-radius-lg);
+    border: 1px solid var(--border-lighter);
+    overflow: hidden;
+    box-shadow: var(--soft-shadow);
+    margin-bottom: 30px;
+}
+
+.table {
+    margin-bottom: 0 !important;
+}
+
+.table th {
+    background-color: var(--primary-color) !important;
+    color: #ffffff !important;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    padding: 12px 10px !important;
+    border: none !important;
+    vertical-align: middle !important;
+}
+
+.table td {
+    border-color: var(--border-lighter) !important;
+    vertical-align: middle !important;
+    padding: 10px 8px !important;
+    background-color: var(--card-bg);
+}
+
+.table tr:nth-child(even) td {
+    background-color: var(--bg-light);
+}
+
+.academic-details .form-control {
+    height: 32px !important;
+    padding: 4px 8px !important;
+    border-radius: var(--border-radius-sm) !important;
+    font-size: 13px !important;
+}
+
+/* Upload Other Documents */
+#sec-up-doc table, #distance-doc table {
+    border-collapse: collapse;
+}
+
+#sec-up-doc th, #distance-doc th {
+    background-color: var(--primary-color) !important;
+}
+
+/* Subjects group selection card */
+.secondary-certificate {
+    background: var(--card-bg);
+    border: 1px solid var(--border-light) !important;
+    border-radius: var(--border-radius-lg) !important;
+    padding: 25px !important;
+    box-shadow: var(--soft-shadow);
+    margin-bottom: 20px;
+}
+
+.secondary-certificate .form-group {
+    border-top: 1px solid var(--border-lighter) !important;
+    padding-top: 15px;
+    margin-bottom: 15px;
+}
+
+.secondary-certificate .form-group:first-child {
+    border-top: none !important;
+    padding-top: 0;
+}
+
+.secondary-certificate label.checkbox-inline {
+    background: var(--bg-light);
+    border: 1px solid var(--border-light);
+    border-radius: var(--border-radius-md);
+    padding: 6px 12px 6px 30px !important;
+    transition: all var(--transition-speed) ease;
+}
+
+.secondary-certificate label.checkbox-inline:hover {
+    background-color: var(--bg-lighter);
+    border-color: var(--primary-light);
+}
+
+.secondary-certificate input[type="checkbox"]:disabled + span, 
+.secondary-certificate input[type="checkbox"]:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* University Preference list */
+.university_table {
+    margin-top: 15px;
+}
+
+.university_table thead tr td {
+    background: var(--bg-lighter);
+    font-weight: 700;
+    color: var(--primary-dark);
+}
+
+.university_table td {
+    padding: 8px 12px !important;
+}
+
+.university_table td.location-cell {
+    padding: 6px !important;
+    vertical-align: middle;
+}
+
+.uni-location-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    padding: 8px 12px;
+    cursor: pointer;
+    font-weight: 500;
+    border: 1px solid var(--border-light);
+    border-radius: var(--border-radius-md);
+    background: var(--bg-light);
+    transition: all var(--transition-speed) ease;
+    user-select: none;
+    width: 100%;
+}
+
+.uni-location-card:hover {
+    background-color: var(--bg-lighter);
+    border-color: var(--primary-light);
+}
+
+/* Checked state highlight for location card */
+.uni-location-card:has(input:checked) {
+    background-color: var(--checked-bg);
+    border-color: var(--primary-color);
+    color: var(--primary-dark);
+    font-weight: 600;
+    box-shadow: 0 2px 6px rgba(22, 126, 83, 0.08);
+}
+
+.uni-location-card input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin: 0 !important;
+    position: relative;
+    cursor: pointer;
+    accent-color: var(--primary-color);
+    flex-shrink: 0;
+}
+
+/* Highlight the preference select when the corresponding checkbox in the row is checked */
+.university_table tr:has(.university_checkbox:checked) select {
+    border-color: var(--primary-color) !important;
+    background-color: var(--select-highlight-bg) !important;
+    box-shadow: 0 0 0 3px rgba(22, 126, 83, 0.15) !important;
+    font-weight: 600;
+}
+
+/* Payment Section Styling */
+.payment-section {
+    background: var(--bg-light);
+    border: 1px solid var(--border-light);
+    border-radius: var(--border-radius-lg);
+    padding: 25px;
+    margin-top: 25px;
+}
+
+.payment-section hr {
+    border-color: var(--border-lighter);
+}
+/* 3D Flip Card Container */
+.qr-flip-container {
+    perspective: 1000px;
+    width: 290px;
+    height: 320px;
+    margin: 10px auto;
+}
+
+.qr-card {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--glass-shadow);
+}
+
+/* Flipped State */
+.qr-card.flipped {
+    transform: rotateY(180deg);
+}
+
+.qr-card-front, .qr-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: var(--border-radius-lg);
+    border: 1.5px solid var(--border-light);
+    background: var(--card-bg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+/* Front Side Styling */
+.qr-card-front {
+    background: linear-gradient(135deg, var(--card-bg) 0%, var(--bg-light) 100%);
+    justify-content: center;
+}
+
+/* Front Side Content */
+.qr-front-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.qr-icon-wrapper {
+    width: 76px;
+    height: 76px;
+    background: var(--bg-lighter);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 15px;
+    box-shadow: var(--soft-shadow);
+    animation: pulseQrIcon 2s infinite;
+}
+
+@keyframes pulseQrIcon {
+    0% {
+        box-shadow: 0 0 0 0 rgba(22, 126, 83, 0.25);
+    }
+    70% {
+        box-shadow: 0 0 0 12px rgba(22, 126, 83, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(22, 126, 83, 0);
+    }
+}
+
+.generate-qr-btn {
+    background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary-color) 100%) !important;
+    color: white !important;
+    font-weight: 700 !important;
+    font-family: 'Outfit', sans-serif !important;
+    border-radius: var(--border-radius-md) !important;
+    padding: 8px 22px !important;
+    border: none !important;
+    box-shadow: var(--soft-shadow) !important;
+    transition: all var(--transition-speed) ease !important;
+}
+
+.generate-qr-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(22, 126, 83, 0.3) !important;
+}
+
+/* Back Side Styling */
+.qr-card-back {
+    transform: rotateY(180deg);
+    background: #ffffff;
+    justify-content: space-between;
+}
+
+.payment-qr-code-img {
+    width: 230px;
+    height: 230px;
+    object-fit: contain;
+    border-radius: var(--border-radius-md);
+    border: 1px solid #e5ede8;
+}
+
+.qr-back-footer {
+    width: 100%;
+    text-align: center;
+    margin-top: 8px;
+}
+
+.flip-back-link {
+    font-size: 12px;
+    color: var(--secondary-color);
+    font-weight: 700;
+    text-decoration: none;
+    transition: color var(--transition-speed) ease;
+}
+
+.flip-back-link:hover {
+    color: var(--primary-light);
+    text-decoration: underline;
+}
+
+/* Secure Payment Guidelines Panel */
+.payment-instructions-panel {
+    background-color: #fcfdfd;
+    border: 1.5px dashed #ccd9d1;
+    border-radius: var(--border-radius-md);
+    padding: 15px 18px;
+    max-width: 380px;
+    width: 100%;
+    margin-top: 15px;
+    text-align: left;
+    box-shadow: var(--soft-shadow);
+}
+
+.payment-instructions-panel h6 {
+    margin: 0 0 10px 0;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--primary-dark);
+    font-family: 'Outfit', sans-serif;
+    display: flex;
+    align-items: center;
+}
+
+.payment-instructions-panel ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.payment-instructions-panel ul li {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: flex-start;
+}
+
+.payment-instructions-panel ul li:last-child {
+    margin-bottom: 0;
+}
+
+/* Payment Row Modern Flex Alignment */
+.payment-details-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: 15px !important;
+}
+
+/* On desktop, align side-by-side */
+@media (min-width: 992px) {
+    .payment-details-row .col-md-6 {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+}
+
+/* On mobile/tablet, stack correctly without overlapping */
+@media (max-width: 991px) {
+    .payment-details-row {
+        display: block !important;
+    }
+    .payment-details-row .col-md-6 {
+        width: 100% !important;
+        margin-bottom: 20px !important;
+    }
+    .payment-qr-code {
+        margin: 15px auto !important;
+        display: block !important;
+    }
+}
+
+/* Submit and Action Buttons */
+.btn-primary#aplication_submit {
+    background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary-color) 100%) !important;
+    border: none !important;
+    border-radius: var(--border-radius-md) !important;
+    color: #ffffff !important;
+    font-family: 'Outfit', sans-serif !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.5px;
+    padding: 12px 25px !important;
+    box-shadow: 0 4px 15px rgba(22, 126, 83, 0.25) !important;
+    transition: all var(--transition-speed) ease !important;
+}
+
+.btn-primary#aplication_submit:hover {
+    box-shadow: 0 6px 20px rgba(22, 126, 83, 0.4) !important;
+    transform: translateY(-2px) !important;
+    opacity: 0.95;
+}
+
+.btn-primary#aplication_submit:active {
+    transform: translateY(0) !important;
+}
+
+/* Utility and Responsive Classes from inline styles */
+label.control-label {
+    font-size: 15px;
+}
+
+input[type=checkbox] {
+    transform: scale(1.3);
+}
+
+.file-upload, .signature-file-upload {
+    display: none !important;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+.form-horizontal .control-label {
+    text-align: left;
+}
+
+.ml0 {
+    margin-left: 0px !important;
+}
+
+.mt15 {
+    margin-top: 15px !important;
+}
+
+.secondary-tbl {
+    margin-bottom: 0;
+}
+
+small {
+    color: var(--text-muted);
+}
+
+.secondary-tbl tbody tr td {
+    width: 25%;
+    padding: 4px 15px;
+    border: 1px solid var(--secondary-color);
+}
+
+.form-horizontal .radio {
+    min-height: 21px;
+}
+
+.without-border {
+    width: 24px;
+    border: 0;
+}
+
+#physically, #minority {
+    display: none;
+}
+
+.green-check {
+    background: #00a54f;
+    padding: 4px 8px 3px 29px;
+    color: black;
+    margin-left: -4px !important;
+}
+
+.red-check {
+    background: #ee1d23;
+    padding: 4px 8px 3px 29px;
+    color: black;
+    margin-left: -4px !important;
+}
+
+.blue-check {
+    background: #44a5ae;
+    padding: 4px 8px 3px 29px;
+    color: black;
+    margin-left: -4px !important;
+}
+
+.yellow-check {
+    background: #feca0a;
+    padding: 4px 8px 3px 29px;
+    color: black;
+    margin-left: -4px !important;
+}
+
+#sec-up-doc {
+    display: block;
+}
+
+#sen-sec-up-doc, #sen-sec-aca-det, #sen-sec-cer-row, #sec-cer-row {
+    display: none;
+}
+
+div#myModal_login {
+    z-index: 1111111;
+}
+
+div#myModal_login .modal-content {
+    margin-top: 20%;
+}
+
+.user_profile_pic {
+    width: 6%;
+    float: left;
+    margin-right: 12px;
+}
+
+.header_img img {
+    width: 90%;
+    height: 68px;
+}
+
+.all-app a:hover {
+    color: white !important;
+}
+
+span.required {
+    color: red;
+    font-size: 18px;
+}
+
+.center-name {
+    font-size: 18px;
+    margin-top: 9px;
+}
+
+p#appearing_in_Examination, p#course_applied_, p#signature_file_upload_ {
+    color: red;
+}
+
+p#file_upload_ {
+    color: red;
+    line-height: 3px;
+}
+
+.academic-details .form-control {
+    padding: 6px 2px;
+}
+
+/* Responsive Overrides */
+@media (max-width: 767px) {
+    .header-banner-container {
+        flex-direction: column !important;
+        justify-content: center !important;
+        align-items: center !important;
+        text-align: center !important;
+        gap: 15px !important;
+        padding: 20px 15px !important;
+    }
+    
+    .header-banner-container .header_img {
+        justify-content: center !important;
+        width: 100% !important;
+    }
+    
+    .header-banner-container .user-buttons-col {
+        justify-content: center !important;
+        width: 100% !important;
+    }
+    
+    .header-banner-container .user-buttons {
+        justify-content: center !important;
+        width: 100% !important;
+    }
+
+    .form-bg {
+        border-width: 8px solid var(--primary-color);
+        color: black;
+    }
+    
+    .header_img {
+        text-align: center;
+    }
+    
+    .p-image, .p-image-signature {
+        position: static;
+    }
+    
+    .profile_img {
+        position: relative;
+        margin-bottom: 12px;
+    }
+    
+    .university_table select {
+        padding: 6px 3px;
+    }
+}
+/* Payment Title Header & Fee Badge */
+.payment-title-container {
+    border-bottom: 2px solid var(--border-lighter);
+    padding-bottom: 15px;
+    width: 100%;
+}
+
+.fee-badge {
+    background: linear-gradient(135deg, var(--secondary-color) 0%, #a10f46 100%);
+    color: #ffffff;
+    border-radius: var(--border-radius-md);
+    padding: 8px 16px;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(224, 33, 103, 0.25);
+    text-align: center;
+}
+
+.fee-badge .fee-label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    opacity: 0.95;
+    margin-bottom: 2px;
+}
+
+.fee-badge .fee-amount {
+    font-size: 16px;
+    font-weight: 800;
+    font-family: 'Outfit', sans-serif;
+}
+
+/* Premium Bank Details Cards */
+.payment-banks-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.bank-card {
+    background: var(--bank-card-bg);
+    border: 1.5px solid var(--bank-card-border);
+    border-radius: var(--border-radius-md);
+    padding: 18px;
+    box-shadow: var(--soft-shadow);
+    transition: all var(--transition-speed) ease;
+    position: relative;
+    overflow: visible;
+}
+
+.bank-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(11, 92, 58, 0.05);
+}
+
+/* Left Indicator Colors representing Bank brands */
+.bank-card.idfc-card {
+    border-left: 5px solid #9f1d22 !important; /* IDFC Maroon Red */
+}
+
+.bank-card.icici-card {
+    border-left: 5px solid #f37022 !important; /* ICICI Orange */
+}
+
+.bank-card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+    border-bottom: 1px solid var(--border-lighter);
+    padding-bottom: 10px;
+}
+
+.bank-logo-indicator {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+.bank-logo-indicator.idfc-color {
+    background-color: #9f1d22;
+}
+
+.bank-logo-indicator.icici-color {
+    background-color: #f37022;
+}
+
+.bank-card-header h5 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--primary-dark);
+}
+
+.bank-card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.bank-detail-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.bank-detail-item .detail-label {
+    font-weight: 700;
+    color: var(--text-muted);
+    font-size: 10px;
+    letter-spacing: 0.8px;
+}
+
+.bank-detail-item .detail-value {
+    font-weight: 700;
+    color: var(--text-main);
+    font-family: 'Outfit', sans-serif;
+    font-size: 14px;
+}
+
+.bank-detail-item .detail-value.highlight-val {
+    font-family: monospace;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    color: var(--primary-dark);
+}
+
+/* Copy button wrapper and styling */
+.copyable-value-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.copy-btn {
+    background: var(--bg-lighter);
+    border: 1px solid var(--border-light);
+    color: var(--primary-color);
+    border-radius: var(--border-radius-sm);
+    width: 26px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 12px;
+    padding: 0;
+    transition: all var(--transition-speed) ease;
+}
+
+.copy-btn:hover {
+    background: var(--primary-color);
+    color: #ffffff;
+    border-color: var(--primary-color);
+    transform: scale(1.05);
+}
+
+.copy-btn:active {
+    transform: scale(0.95);
+}
+
+/* Custom Tooltip style for copy confirmation */
+.copy-tooltip {
+    position: absolute;
+    background: var(--primary-dark);
+    color: white;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 700;
+    bottom: 32px;
+    right: 0;
+    z-index: 100;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+    box-shadow: var(--glass-shadow);
+}
+
+.copy-tooltip.show {
+    opacity: 1;
+}
+
+/* Migration undertaking card */
+.migration-declaration-card {
+    background: var(--bg-light);
+    border: 1px solid var(--border-light);
+    border-left: 5px solid var(--accent-gold);
+    border-radius: var(--border-radius-md);
+    padding: 15px 20px;
+    margin-top: 15px;
+    margin-bottom: 25px;
+    transition: all var(--transition-speed) ease;
+}
+
+.migration-checkbox-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin: 0;
+    cursor: pointer;
+    font-weight: 500;
+    color: var(--text-main);
+    font-size: 13.5px;
+    line-height: 1.5;
+    user-select: none;
+}
+
+.migration-checkbox-label input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin-top: 2px !important;
+    position: relative;
+    cursor: pointer;
+    accent-color: var(--primary-color);
+    flex-shrink: 0;
+}
+
+.migration-checkbox-label strong {
+    color: var(--primary-color);
+}
+
+[data-theme="dark"] .migration-checkbox-label strong {
+    color: var(--accent-gold);
+}
+
+/* Submission Loading Spinner Animation */
+@keyframes spinLoader {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
